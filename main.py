@@ -1,4 +1,4 @@
-"""One-Line Memecoin Pitch (make.fun bounty) — v2.
+"""One-Line Memecoin Pitch (make.fun bounty) — v3.
 
 One line, at most 160 characters: an invented memecoin name with a
 one-sentence pitch, delivered with a completely straight face.
@@ -21,12 +21,18 @@ TEXT = "DOORBELL is a memecoin that only pumps when someone rings it, which is w
 
 
 def gate_ok(text):
-    """Mirror the sealed gate: 1..160 chars, single line, non-blank, UTF-8."""
+    """Mirror the sealed gate: 1..160 chars, single line, non-blank, UTF-8.
+
+    Also rejects control characters other than the line breaks already
+    excluded, so a stray tab or bell can never slip into the entry.
+    """
     if not (1 <= len(text) <= MAX_CHARS):
         return False
     if not text.strip():
         return False
     if "\n" in text or "\r" in text:
+        return False
+    if any(ord(c) < 32 for c in text):
         return False
     text.encode("utf-8")
     return True
