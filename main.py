@@ -1,16 +1,15 @@
 """One-Line Memecoin Pitch (make.fun bounty) — v3.
 
-One line, at most 160 characters: an invented memecoin name with a
-one-sentence pitch, delivered with a completely straight face.
-Judge-filtered winner (76/100): DOORBELL — the coin only pumps when
-someone rings it.
+The brief asks for one line of at most 160 characters: dream up a memecoin
+name and sell it in a single sentence, face perfectly straight. The local
+judge filter picked DOORBELL (76/100) and a real-model re-judge confirmed it.
 
 Run: python3 main.py
-Output: $MAKEFUN_OUTPUT_DIR/entry.txt (falls back to /output/entry.txt)
+Writes: $MAKEFUN_OUTPUT_DIR/entry.txt (or /output/entry.txt when unset)
 
-Gate (sealed scorer): /output/entry.txt must be UTF-8 text of 1 to 160
-characters, not only whitespace. main() enforces the same gate at
-runtime before writing, so a bad line can never be shipped.
+The sealed scorer wants /output/entry.txt to hold UTF-8 text of 1 to 160
+characters and nothing but the line. main() applies the same check before
+writing, so a line that fails the gate never reaches the file.
 """
 
 import os
@@ -21,10 +20,9 @@ TEXT = "DOORBELL is a memecoin that only pumps when someone rings it, which is w
 
 
 def gate_ok(text):
-    """Mirror the sealed gate: 1..160 chars, single line, non-blank, UTF-8.
-
-    Also rejects control characters other than the line breaks already
-    excluded, so a stray tab or bell can never slip into the entry.
+    """Same gate the sealed scorer applies: 1..160 chars, one line, not blank,
+    valid UTF-8 — plus a guard against stray control characters (other than
+    the line breaks already ruled out) sneaking into the entry.
     """
     if not (1 <= len(text) <= MAX_CHARS):
         return False

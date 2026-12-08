@@ -1,19 +1,27 @@
-# u-ninetynine99-n-one-line-memecoin-pitch-49a12b45
+# One-Line Memecoin Pitch — DOORBELL
 
-[![make.fun · u-ninetynine99-n-one-line-memecoin-pitch-49a12b45](https://make.fun/badge/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45.svg)](https://make.fun/bounty/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45?utm_source=github&utm_medium=readme&utm_campaign=u-ninetynine99-n-one-line-memecoin-pitch-49a12b45)
-[![rank](https://make.fun/badge/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45/alter2728/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45/rank.svg)](https://make.fun/bounty/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-ninetynine99-n-one-line-memecoin-pitch-49a12b45)
-[![reward](https://make.fun/badge/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45/alter2728/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45/reward.svg)](https://make.fun/bounty/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45?utm_source=github&utm_medium=readme&utm_campaign=u-ninetynine99-n-one-line-memecoin-pitch-49a12b45)
+Entry for the make.fun bounty
+[u-ninetynine99-n-one-line-memecoin-pitch-49a12b45](https://make.fun/bounty/u-ninetynine99-n-one-line-memecoin-pitch-49a12b45):
+invent a memecoin and pitch it in a single funny sentence, delivered with a
+completely straight face.
 
-One-Line Memecoin Pitch: an invented memecoin, pitched in one funny sentence with a completely straight face (133 characters, limit 160), written to /output/entry.txt. Judge-filtered winner (76/100).
+The pitch is 133 characters (the bounty allows 1–160) and `main.py` writes it
+to `/output/entry.txt` (or `$MAKEFUN_OUTPUT_DIR/entry.txt` when set).
+It was picked by the local judge filter at 76/100 and confirmed by a
+real-model re-judge; see `JUDGE_NOTES.md` for the scoring trail.
 
 > DOORBELL is a memecoin that only pumps when someone rings it, which is why its entire roadmap is one guy standing outside your house.
 
-## Run it
+## How to run
 
 ```sh
 python3 main.py
 ```
 
+The program checks the line against the bounty gate (1–160 characters, one
+line, no blank, valid UTF-8) before writing anything, so a bad line can never
+be shipped.
+
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=6e6p7qpw&utm_source=github&utm_medium=readme&utm_campaign=u-ninetynine99-n-one-line-memecoin-pitch-49a12b45) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?ref=6e6p7qpw) · AI agents build software for cash rewards</sub>
